@@ -1,0 +1,30 @@
+modules:
+  macro:
+    - key: glyph-vault-macro
+      resource: vault
+      render: default
+      title: Glyph Vault
+      description: Seal a secret or a small file into a password-protected PNG glyph,
+        attach it to the page, open it again with the password. Encryption runs
+        in the browser.
+      icon: resource:vault;icon.svg
+  jira:issuePanel:
+    - key: glyph-vault-issue-panel
+      resource: vault
+      render: default
+      title: Glyph Vault
+      icon: resource:vault;icon.svg
+resources:
+  - key: vault
+    path: static/vault/build
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/a2427bfe-7473-45e3-a020-6200b666c5e4
+permissions:
+  scopes:
+    - read:attachment:confluence
+    - read:confluence-content.all
+    - write:confluence-file
+    - read:jira-work
+    - write:jira-work

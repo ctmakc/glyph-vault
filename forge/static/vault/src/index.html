@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyph Vault</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" class="vault" aria-busy="true">
+  <header class="head">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 2h10L2 12z" fill="#181A21"/><path d="M22 2v10L12 2z" fill="#D63422"/>
+      <path d="M2 22V12l10 10z" fill="#1C5CD6"/><path d="M22 22H12l10-10z" fill="#109660"/>
+    </svg>
+    <div>
+      <h1>Glyph Vault</h1>
+      <p class="sub">Seal a secret into a picture. Only the password opens it. <span id="where"></span></p>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-seal" aria-selected="true" aria-controls="pane-seal">Seal</button>
+    <button role="tab" id="tab-open" aria-selected="false" aria-controls="pane-open">Open <span id="count" class="count" hidden></span></button>
+  </div>
+
+  <section id="pane-seal" role="tabpanel" aria-labelledby="tab-seal">
+    <div class="seg" role="radiogroup" aria-label="What to seal">
+      <label><input type="radio" name="src" value="text" checked> Text</label>
+      <label><input type="radio" name="src" value="file"> File</label>
+    </div>
+    <div id="src-text">
+      <label class="lbl" for="secret">Secret</label>
+      <textarea id="secret" rows="4" placeholder="API key, recovery codes, a note for one colleague…" spellcheck="false"></textarea>
+    </div>
+    <div id="src-file" hidden>
+      <label class="lbl" for="file">File <span class="hint" id="limit"></span></label>
+      <input type="file" id="file">
+    </div>
+    <div class="row2">
+      <div>
+        <label class="lbl" for="pw1">Password</label>
+        <input type="password" id="pw1" autocomplete="new-password" minlength="8">
+      </div>
+      <div>
+        <label class="lbl" for="pw2">Repeat password</label>
+        <input type="password" id="pw2" autocomplete="new-password" minlength="8">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label class="lbl" for="gname">Picture name</label>
+        <input type="text" id="gname" value="secret" spellcheck="false">
+      </div>
+      <div class="actions">
+        <button class="primary" id="seal">Seal into glyph</button>
+      </div>
+    </div>
+    <p id="seal-msg" class="msg" role="status"></p>
+    <div id="seal-out" class="out" hidden>
+      <div class="frame"><canvas id="seal-canvas" aria-label="Sealed glyph"></canvas></div>
+      <div class="side">
+        <dl id="seal-facts" class="facts"></dl>
+        <div class="btns">
+          <button class="primary" id="attach">Attach to this page</button>
+          <button id="download">Download PNG</button>
+        </div>
+        <p id="attach-msg" class="msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-open" role="tabpanel" aria-labelledby="tab-open" hidden>
+    <p class="lbl">Glyphs attached here</p>
+    <ul id="list" class="list"><li class="muted">Loading attachments…</li></ul>
+    <p class="or"><label class="link" for="pick">Or open a PNG from your computer</label>
+      <input type="file" id="pick" accept="image/png,image/jpeg,image/webp" class="vh"></p>
+    <div id="open-form" hidden>
+      <p class="chosen">Selected: <b id="chosen"></b></p>
+      <div class="row2">
+        <div>
+          <label class="lbl" for="pw3">Password</label>
+          <input type="password" id="pw3" autocomplete="current-password">
+        </div>
+        <div class="actions"><button class="primary" id="open">Open glyph</button></div>
+      </div>
+    </div>
+    <p id="open-msg" class="msg" role="status"></p>
+    <div id="open-out" hidden>
+      <dl id="open-facts" class="facts"></dl>
+      <div id="open-text" hidden>
+        <label class="lbl" for="plain">Secret</label>
+        <textarea id="plain" rows="4" readonly spellcheck="false"></textarea>
+        <div class="btns"><button id="copy">Copy</button><button id="hide">Hide</button></div>
+      </div>
+      <div id="open-file" hidden class="btns"><button class="primary" id="save">Save file</button><button id="hide2">Forget</button></div>
+    </div>
+  </section>
+
+  <footer class="foot">Encryption runs in your browser: PBKDF2-SHA256 600,000 rounds, AES-256-GCM, Reed–Solomon. Atlassian stores only the picture. <a href="https://glyph.mmix.biz" target="_blank" rel="noopener">How it works</a></footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

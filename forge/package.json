@@ -1,0 +1,19 @@
+{
+  "name": "glyph-vault-forge",
+  "version": "1.0.0",
+  "description": "Glyph Vault for Confluence and Jira (Atlassian Forge, Custom UI)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/ui.mjs",
+    "deploy": "npm run build && forge deploy"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@forge/bridge": "^7.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "type": "module"
+}
