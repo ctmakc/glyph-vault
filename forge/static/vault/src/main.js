@@ -173,6 +173,7 @@ async function choose(c, li) {
   chosen = c;
   document.querySelectorAll('#list li').forEach((x) => x.classList.toggle('sel', x === li));
   $('#chosen').textContent = c.label;
+  $('#chosen-hint').textContent = c.kind === 'att' ? `This picture is all Atlassian stores on this ${host.label}.` : 'A copy from your computer: PNG, or a JPEG that was re-saved on the way.';
   $('#open-form').hidden = false;
   $('#open-out').hidden = true;
   say($('#open-msg'), '');

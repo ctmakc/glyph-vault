@@ -1,0 +1,38 @@
+[
+  {
+    "id": "s0-title",
+    "text": "This is Glyph Vault for Confluence and Jira, a Forge app that seals a password or a small file into a picture. Only the password opens it."
+  },
+  {
+    "id": "s1-page",
+    "text": "Handover pages are where secrets leak. A password pasted into a page or a comment stays in page history, search and exports for years. Here an agency hands a bakery’s social media and domain logins to a new account manager."
+  },
+  {
+    "id": "s2-seal",
+    "text": "In the Glyph Vault macro I type the logins, enter a password twice and press Seal. The browser derives a key with six hundred thousand rounds of PBKDF2, encrypts with AES-256-GCM, adds Reed–Solomon error correction and draws the result as triangles in four inks."
+  },
+  {
+    "id": "s3-attach",
+    "text": "One click attaches the picture to the page. This PNG is everything Atlassian stores. The logins and the password never left the browser."
+  },
+  {
+    "id": "s4-open",
+    "text": "Anyone who can see the page opens the Open tab and selects the glyph. A wrong password is refused, because the AES-GCM tag does not match. The right password brings the logins back, in this browser tab only."
+  },
+  {
+    "id": "s5-jira",
+    "text": "The same vault runs as a Jira issue panel. Priya takes over payroll, so the portal recovery codes travel as a sealed PDF on her handover issue. The file is sealed in the browser and attached to the issue as a picture. Priya selects it, types the password she got in person and saves the original PDF, byte for byte."
+  },
+  {
+    "id": "s6-robust",
+    "text": "Glyphs survive rough handling. This copy was forwarded with a pen line across it and saved again as a JPEG. The reader repairs the damaged bytes and still opens it."
+  },
+  {
+    "id": "s7-tech",
+    "text": "Under the hood it is Custom UI with two modules, a Confluence macro and a Jira issue panel. There are no backend functions, no app storage and no egress, and Forge reports the app as eligible for Runs on Atlassian. The codec is the same open source file that runs glyph dot m mix dot biz."
+  },
+  {
+    "id": "s8-close",
+    "text": "Four thousand years ago, merchants sealed contracts in clay envelopes that stayed closed until someone had a reason to break them. Glyph Vault brings that habit to Confluence and Jira."
+  }
+]

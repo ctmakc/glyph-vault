@@ -73,12 +73,12 @@
   <section id="pane-open" role="tabpanel" aria-labelledby="tab-open" hidden>
     <p class="lbl">Glyphs attached here</p>
     <ul id="list" class="list"><li class="muted">Loading attachments…</li></ul>
-    <p class="or"><label class="link" for="pick">Or open a PNG from your computer</label>
+    <p class="or"><label class="link" for="pick">Or open a picture from your computer</label>
       <input type="file" id="pick" accept="image/png,image/jpeg,image/webp" class="vh"></p>
     <div id="open-form" class="out" hidden>
       <div class="frame"><canvas id="open-canvas" aria-label="Selected glyph, as stored by Atlassian"></canvas></div>
       <div class="side">
-      <p class="chosen">Selected: <b id="chosen"></b><br><span class="hint">This picture is all Atlassian stores.</span></p>
+      <p class="chosen">Selected: <b id="chosen"></b><br><span class="hint" id="chosen-hint"></span></p>
       <label class="lbl" for="pw3">Password</label>
       <div class="pwrow">
         <input type="password" id="pw3" autocomplete="current-password">

@@ -66,6 +66,16 @@ await page.waitForSelector('#open-text:not([hidden])', { timeout: 60000 });
 check(await page.inputValue('#plain') === secret, 'secret text round-trips byte for byte');
 if (shots) await page.screenshot({ path: join(shots, 'local-opened.png'), fullPage: true });
 
+// Robustness: the same glyph re-encoded as JPEG quality 92 in the browser, opened from the computer
+const jpeg = Buffer.from(await page.evaluate(() => new Promise((res) => document.querySelector('#seal-canvas')
+  .toBlob(async (b) => res([...new Uint8Array(await b.arrayBuffer())]), 'image/jpeg', 0.92))));
+await page.setInputFiles('#pick', { name: 'forwarded.jpg', mimeType: 'image/jpeg', buffer: jpeg });
+await page.fill('#pw3', 'correct horse battery');
+await page.click('#open');
+await page.waitForFunction(() => !document.querySelector('#open-out').hidden || document.querySelector('#open-msg').className.includes('err'), null, { timeout: 60000 });
+const facts = (await page.textContent('#open-facts')).replace(/\s+/g, ' ');
+check(await page.inputValue('#plain') === secret, `JPEG 92 copy opens (${facts.match(/Repaired\s*\d+ bytes?/)?.[0] || facts})`);
+
 // File mode: a small binary file
 await page.click('#tab-seal');
 await page.check('input[name=src][value=file]');

@@ -2,3 +2,4 @@ node_modules/
 static/vault/build/
 .forge-cache/
 *.log
+video/out/

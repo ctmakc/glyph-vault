@@ -55,7 +55,7 @@ forge, custom-ui, javascript, webcrypto, aes-gcm, reed-solomon, esbuild, conflue
 
 ## Installation link
 
-INSTALL_URL
+https://developer.atlassian.com/console/install/a2427bfe-7473-45e3-a020-6200b666c5e4?signature=AYABeD%2FcvaZIMnN%2BALEaLOhak9kAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB9BYzIuELsWr4ExzHpJ795AAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOdIiq51OgATzugcMgIBEIA7rHrL00uwvo7%2Fe5PtK1LBWQmf%2BbuJQRUuUL6ZTO5kKJC7jOue%2BbHJRkCljOgLv079OFNauuwQ2E9fLGUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGFg6PdomkZW%2FKAA9MqLNUaAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMDQaP5AfkXmpylmfnAgEQgDtEWzvqdAaoV1AP695%2F%2Flf3O%2FyhzWOQ9C3AjvJNmEphel7a7Weop%2Byk%2FLxTlsAZ0tYQ%2BcRjTcaAm116DgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZvPsMzdmzZBzfxef6rKYOsAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxvi5JeVjUa8XAt9J4CARCAOxdhN%2BdOzZVqNP2vkEkIuBOW9j39XgAmW4jK848WD6L8cIXLg2vFEdvZ4d%2FXH%2Bz0cWnfIcaitp1OmuhWAgAAAAAMAAAQAAAAAAAAAAAAAAAAAD2nCr9dadMzwEPuEP%2F%2BM3D%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKaCM2o0rFAWSY0Ulxk0e15Z6vo2HD67Lj3xGLiOQb1RCS6tuv3Z1M5J4PmzGbnZPowWqFxKniP%2BUivyTLd%2FwGHSXU%3D&product=jira&product=confluence
 
 ## Testing instructions
 
@@ -63,7 +63,7 @@ INSTALL_URL
 2. Confluence: open or create a page, type `/Glyph Vault` in the editor, insert the macro and publish the page. In the Seal tab keep Text, type any secret, enter a passphrase of at least 8 characters twice, press Seal into glyph, then Attach to this page.
 3. Switch to the Open tab, select the `.glyph.png` attachment, type a wrong passphrase and press Open glyph (it is refused), then type the right one (the secret appears). The page attachments now hold only the PNG.
 4. Jira: open any issue, press the apps button under the summary and choose Glyph Vault. Choose File, pick a small file, seal it, attach it to the issue, then open it in the Open tab and press Save file. The saved file matches the original.
-5. Optional robustness check: press Download PNG, re-save the picture as JPEG at high quality in any editor, then use “Or open a PNG from your computer” in the Open tab.
+5. Optional robustness check: press Download PNG, re-save the picture as JPEG at high quality in any editor, then use “Or open a picture from your computer” in the Open tab.
 
 ## How the project meets the technology requirement
 
@@ -79,4 +79,4 @@ None selected.
 
 ## Video
 
-VIDEO_URL
+https://youtu.be/hJpZj0MITB4 (2:16, public, Max Hacks channel, English captions)
