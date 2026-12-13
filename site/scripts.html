@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клинопись, слоговое письмо и цифры майя в картинке под паролем — Глиф-сейф</title>
+<meta name="description" content="Надпись Ур-Наммы клинописью, статья 13 декларации ООН на инуктитуте и оджи-кри, дата со стелы майя: настоящие тексты в Юникоде записываются в PNG под паролем и читаются обратно байт в байт.">
+<link rel="canonical" href="https://glyph.mmix.biz/scripts">
+<meta property="og:title" content="Клинопись и слоговое письмо в табличке-шифре">
+<meta property="og:description" content="Настоящие тексты на клинописи, канадском слоговом письме и цифрах майя → PNG под паролем → тот же текст байт в байт.">
+<meta property="og:image" content="https://glyph.mmix.biz/scripts-tablet.png">
+<meta property="og:url" content="https://glyph.mmix.biz/scripts">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@600;700;800&family=Arsenal:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="preload" href="fonts/noto-sans-cuneiform-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="pg-scripts">
+<a class="skip" href="#text">К текстам</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Глиф-сейф, на главную">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 1h9L1 10z" fill="var(--ink)"/><path d="M21 1v9L12 1z" fill="var(--red)"/><path d="M21 21h-9l9-9z" fill="var(--blue)"/><path d="M1 21v-9l9 9z" fill="var(--green)"/></svg>
+    <span>Глиф-сейф</span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#text">Тексты</a>
+    <a href="#check">Сверка</a>
+    <a href="#sources">Источники</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-text">
+    <p class="kicker mono">Лаборатория MMIX · табличка № 2</p>
+    <h1 id="h1"><span class="line"><span>Клинопись</span></span> <span class="line"><span>и слоговое письмо</span></span> <span class="line"><span>в табличке-шифре</span></span></h1>
+    <div class="gloss" aria-label="Строка с кирпича: Ур-Намма, царь Урима">
+      <p class="gloss-signs f-cun" lang="sux-Xsux" aria-hidden="true"><span>𒌨𒀭𒇉</span> <span>𒈗</span> <span>𒋀𒀊𒆠𒈠𒆤</span></p>
+      <p class="gloss-read" lang="sux-Latn">ur-{d}namma lugal urim₅{ki}-ma-ke₄</p>
+      <p class="gloss-tr">«Ур-Намма, царь Урима» — строка с кирпича, который пролежал больше четырёх тысяч лет и читается до сих пор.</p>
+    </div>
+    <p class="lead">Шумерская надпись Ур-Наммы, статья декларации ООН на инуктитуте и оджи-кри, дата со стелы майя. Это настоящие тексты в Юникоде: страница записывает их в PNG под паролем и читает обратно байт в байт.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#text">Выбрать текст</a>
+      <a class="btn btn-line" href="#check" data-demo>Прочитать эту табличку</a>
+    </div>
+  </div>
+  <figure class="tablet">
+    <div class="tablet-frame">
+      <img id="heroImg" src="scripts-tablet.png" width="324" height="324" alt="Табличка из цветных треугольников: внутри шумерская надпись Ур-Наммы в Юникоде, пароль «табличка»" fetchpriority="high">
+      <canvas id="heroPress" aria-hidden="true"></canvas>
+    </div>
+    <figcaption class="mono">Внутри надпись Ур-Наммы: 38 знаков, 125 байт UTF-8. Пароль: <b>табличка</b>. Сетка 21×21.</figcaption>
+  </figure>
+</section>
+
+<section class="row" id="text" aria-labelledby="textH">
+  <div class="row-label mono"><span class="idx">01</span>Текст</div>
+  <div class="row-body">
+    <h2 id="textH">Выберите письменность</h2>
+    <div class="seg seg-scripts" role="tablist" aria-label="Письменность">
+      <button type="button" role="tab" id="tab-sumer" aria-controls="sp-sumer" aria-selected="true" data-key="sumer">Клинопись</button>
+      <button type="button" role="tab" id="tab-iu" aria-controls="sp-iu" aria-selected="false" data-key="iu" tabindex="-1">Инуктитут</button>
+      <button type="button" role="tab" id="tab-oc" aria-controls="sp-oc" aria-selected="false" data-key="oc" tabindex="-1">Оджи-кри</button>
+      <button type="button" role="tab" id="tab-maya" aria-controls="sp-maya" aria-selected="false" data-key="maya" tabindex="-1">Цифры майя</button>
+    </div>
+
+    <article class="spec" id="sp-sumer" data-key="sumer" role="tabpanel" aria-labelledby="tab-sumer">
+      <h3>Надпись Ур-Наммы на кирпиче</h3>
+      <p class="spec-meta mono">шумерский язык · блок Cuneiform, U+12000–U+123FF</p>
+      <div class="native native-lines f-cun" lang="sux-Xsux"></div>
+      <div class="ruler" aria-label="Знаки, их номера в Юникоде и байты UTF-8"></div>
+      <dl class="facts mono spec-facts"></dl>
+      <p class="spec-tr"><span class="mono">Перевод</span> Нанне, своему господину, Ур-Намма, царь Урима, построил его храм и построил стену Урима.</p>
+      <p>Обожжённый кирпич 368×368 мм из Ура, период Ур III, около 2100–2000 годов до н. э. Хранится в Британском музее под номером BM 114242. Текст издан как RIME 3/2.01.01.04 (Д. Фрейн, 1997).</p>
+      <p class="note">Русский перевод наш, сделан с английского перевода корпуса ETCSRI: «For Nanna, his master, Ur-Namma, king of Urim, built his temple (and) built the wall of Urim». Знаки по чтению подобрали мы: urim₅ = ŠEŠ.AB, ke₄ = KID, du₃ = KAK, bad₃ = EZEN×BAD, сверено с именами знаков в Юникоде. Юникод хранит сам знак, рисунок выбирает шрифт: Noto Sans Cuneiform рисует клинья иначе, чем писец Ур-Наммы.</p>
+      <ul class="src mono">
+        <li><a href="https://cdli.earth/artifacts/226754" rel="noopener">CDLI P226754</a> — чтение по строкам, фото, музейный номер</li>
+        <li><a href="https://oracc.museum.upenn.edu/etcsri/Q000936/html" rel="noopener">ETCSRI Q000936</a> — английский перевод</li>
+      </ul>
+    </article>
+
+    <article class="spec" id="sp-iu" data-key="iu" role="tabpanel" aria-labelledby="tab-iu" hidden>
+      <h3>Статья 13 Декларации ООН о правах коренных народов</h3>
+      <p class="spec-meta mono">инуктитут, южный Баффин · блок Unified Canadian Aboriginal Syllabics, U+1400–U+167F</p>
+      <div class="native native-par f-cans" lang="iu-Cans"></div>
+      <div class="ruler" aria-label="Знаки, их номера в Юникоде и байты UTF-8"></div>
+      <dl class="facts mono spec-facts"></dl>
+      <p class="spec-tr"><span class="mono">Перевод</span> Коренные народы имеют право возрождать, использовать, развивать и передавать будущим поколениям свою историю, языки, традиции устного творчества, философию, письменность и литературу, а также давать свои собственные названия и имена общинам, местам и лицам и сохранять их.</p>
+      <p>Пункт 1 статьи 13 говорит о праве народа на свой язык и свою письменность. Перевод декларации на инуктитут опубликовало Министерство юстиции Канады и там же пометило, что переводы неофициальные. Русский текст взят из официальной резолюции ООН A/RES/61/295. Текст на инуктитуте скопирован со страницы как есть, вместе с пробелами источника.</p>
+      <ul class="src mono">
+        <li><a href="https://justice.gc.ca/eng/declaration/inuktitut.html" rel="noopener">justice.gc.ca</a> — декларация на инуктитуте</li>
+        <li><a href="https://documents.un.org/api/symbol/access?s=A/RES/61/295&amp;l=ru&amp;t=pdf" rel="noopener">A/RES/61/295</a> — официальный русский текст</li>
+      </ul>
+    </article>
+
+    <article class="spec" id="sp-oc" data-key="oc" role="tabpanel" aria-labelledby="tab-oc" hidden>
+      <h3>Та же статья 13 на оджи-кри</h3>
+      <p class="spec-meta mono">оджи-кри (анишининимовин) · блок Unified Canadian Aboriginal Syllabics, U+1400–U+167F</p>
+      <div class="native native-par f-cans" lang="ojs-Cans"></div>
+      <div class="ruler" aria-label="Знаки, их номера в Юникоде и байты UTF-8"></div>
+      <dl class="facts mono spec-facts"></dl>
+      <p class="spec-tr"><span class="mono">Перевод</span> Коренные народы имеют право возрождать, использовать, развивать и передавать будущим поколениям свою историю, языки, традиции устного творчества, философию, письменность и литературу, а также давать свои собственные названия и имена общинам, местам и лицам и сохранять их.</p>
+      <p>Слоговое письмо составил в 1840 году миссионер Джеймс Эванс в Норвей-Хаусе (Манитоба), работая с кри и оджибве. Сегодня им пишут на языках кри, оджи-кри и инуктитуте. Официальные переводы на равнинный кри Канада печатает латиницей, поэтому слоговое письмо семьи кри здесь показано на оджи-кри, по переводу того же министерства.</p>
+      <ul class="src mono">
+        <li><a href="https://justice.gc.ca/eng/declaration/ojicree-ojicri.html" rel="noopener">justice.gc.ca</a> — декларация на оджи-кри</li>
+        <li><a href="https://en.wikipedia.org/wiki/Canadian_Aboriginal_syllabics" rel="noopener">Canadian Aboriginal syllabics</a> — история письма</li>
+      </ul>
+    </article>
+
+    <article class="spec" id="sp-maya" data-key="maya" role="tabpanel" aria-labelledby="tab-maya" hidden>
+      <h3>Дата со стелы 29 из Тикаля</h3>
+      <p class="spec-meta mono">числа долгого счёта майя · блок Mayan Numerals, U+1D2E0–U+1D2FF</p>
+      <div class="native native-maya f-maya" lang="und-Zsym"></div>
+      <p class="maya-latin mono">8.12.14.8.15 · 13 Men 3 Sip</p>
+      <div class="ruler" aria-label="Знаки, их номера в Юникоде и байты UTF-8"></div>
+      <dl class="facts mono spec-facts"></dl>
+      <p class="spec-tr"><span class="mono">Чтение</span> 8 бактунов, 12 катунов, 14 тунов, 8 виналей и 15 кинов от начала счёта.</p>
+      <p>Стела 29 из Тикаля (Гватемала) несёт самую раннюю сохранившуюся дату долгого счёта в низменностях майя. По принятой корреляции это 292 год н. э.; Л. Сэттертуэйт ещё в 1960 году предупреждал, что корреляцию оспаривают. Нижняя половина стелы утрачена, поэтому день 13 Men 3 Sip вычислен по счёту.</p>
+      <p class="note">Иероглифов майя в Юникоде пока нет. 27 октября 2026 года 481 знаку предварительно выделили места U+15500–U+156EF, версию стандарта для них не назначили. Цифры майя в стандарте с версии 11.0, ими дата и записана. Знаки периодов, которые стоят на стеле рядом с числами, в текст не попали: их кодов ещё нет.</p>
+      <ul class="src mono">
+        <li><a href="https://www.penn.museum/sites/expedition/maya-long-count-numbers/" rel="noopener">Penn Museum, Expedition, 1960</a> — дата и оговорка о корреляции</li>
+        <li><a href="https://www.unicode.org/alloc/Pipeline.html" rel="noopener">Unicode Pipeline</a> — статус иероглифов майя</li>
+        <li>S. Martin, N. Grube. Chronicle of the Maya Kings and Queens, 2000, с. 27</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="row tool" id="tablet" aria-labelledby="tabletH">
+  <div class="row-label mono"><span class="idx">02</span>Табличка</div>
+  <div class="row-body">
+    <h2 id="tabletH">Текст → табличка</h2>
+    <form id="encForm" class="panel" autocomplete="off">
+      <p class="picked mono" id="picked"></p>
+      <label class="field">Пароль
+        <input type="text" id="encPass" value="табличка" required spellcheck="false" autocapitalize="off">
+      </label>
+      <button class="btn btn-solid" type="submit" id="encBtn">Записать в табличку</button>
+      <p class="msg" id="encMsg" role="status"></p>
+    </form>
+    <div class="result" id="encResult" hidden>
+      <div class="result-img"><img id="encImg" alt="Табличка с выбранным текстом"></div>
+      <dl class="facts mono" id="encFacts"></dl>
+      <div class="hero-cta">
+        <a class="btn btn-solid" id="encDl" download>Скачать PNG</a>
+        <a class="btn btn-line" href="#check" id="encToCheck">Прочитать её обратно</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row tool" id="check" aria-labelledby="checkH">
+  <div class="row-label mono"><span class="idx">03</span>Сверка</div>
+  <div class="row-body">
+    <h2 id="checkH">Табличка → тот же текст</h2>
+    <form id="decForm" class="panel" autocomplete="off">
+      <label class="drop" id="decDrop">
+        <input type="file" id="decFile" accept="image/png,image/*">
+        <span class="drop-main">Перетащите PNG-табличку сюда</span>
+        <span class="drop-sub mono" id="decInfo">или возьмите готовую ниже</span>
+      </label>
+      <p class="demo-line">Готовые: <button type="button" class="link" id="useMade" disabled>записанная выше</button> · <button type="button" class="link" id="useHero">из начала страницы</button>.</p>
+      <label class="field">Пароль
+        <input type="text" id="decPass" value="табличка" required spellcheck="false" autocapitalize="off">
+      </label>
+      <button class="btn btn-solid" type="submit" id="decBtn">Прочитать</button>
+      <p class="msg" id="decMsg" role="status"></p>
+    </form>
+    <div class="result" id="decResult" hidden>
+      <div class="native native-out" id="decText"></div>
+      <div class="strip-wrap">
+        <p class="strip-cap mono" id="stripCap"></p>
+        <div class="strip" id="strip" role="img"></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <dl class="facts mono" id="decFacts"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="sources" aria-labelledby="srcH">
+  <div class="row-label mono"><span class="idx">04</span>Источники</div>
+  <div class="row-body">
+    <h2 id="srcH">Откуда тексты и как их проверить</h2>
+    <p>Мы ничего не переводили с этих языков сами. Тексты на инуктитуте и оджи-кри взяты со страниц правительства Канады как есть, русский текст декларации — из резолюции ООН. Шумерский перевод сделан с научного английского, дата майя — из публикации музея Пенсильванского университета.</p>
+    <div class="tbl-wrap"><table class="tbl mono src-tbl">
+      <thead><tr><th>Текст</th><th>Знаков</th><th>Байт</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        <tr><td>Ур-Намма, кирпич</td><td>38</td><td>125</td><td class="hash"><samp>8f9abe9e6b9aa95b…</samp></td></tr>
+        <tr><td>Инуктитут, ст. 13</td><td>218</td><td>586</td><td class="hash"><samp>5d367a95eb4c4531…</samp></td></tr>
+        <tr><td>Оджи-кри, ст. 13</td><td>257</td><td>681</td><td class="hash"><samp>494246f9f24435ff…</samp></td></tr>
+        <tr><td>Тикаль, стела 29</td><td>9</td><td>24</td><td class="hash"><samp>a3794c550ece683b…</samp></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Знаком здесь считается одна кодовая точка Юникода. Перевод строки и пробел тоже знаки, поэтому в надписи Ур-Наммы 38 знаков на 29 клинописных.</p>
+    <h3>Проверить самому</h3>
+    <ol class="steps">
+      <li>Запишите текст в табличку и скачайте PNG.</li>
+      <li>Откройте PNG на <a href="/">главной странице</a> в разделе «Раскрыть» с тем же паролем.</li>
+      <li>Сравните SHA-256 раскрытого файла с таблицей выше. Совпадение значит, что вернулся тот же текст до последнего байта.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="row" id="why" aria-labelledby="whyH">
+  <div class="row-label mono"><span class="idx">05</span>Зачем</div>
+  <div class="row-body">
+    <h2 id="whyH">Древняя идея в современном продукте</h2>
+    <div class="cols">
+      <div>
+        <h3>Глина</h3>
+        <p>Писец вдавливал клинья в сырую глину, и запись жила дольше города, где её сделали. Табличке хватало света и человека, который знает знаки. Кирпич Ур-Наммы читают по фотографии через четыре тысячи лет.</p>
+      </div>
+      <div>
+        <h3>Глиф</h3>
+        <p>Наша табличка делает то же с байтами: клетка-треугольник несёт 4 бита, коррекция Рида — Соломона чинит кляксы, шифр закрывает текст паролем. PNG можно распечатать, хранить на флешке или в облаке. Любой знак Юникода занимает от 1 до 4 байт, так что в табличку помещается любая письменность из стандарта.</p>
+      </div>
+    </div>
+    <h3>Для архивов языков</h3>
+    <p>Община или школа может держать свои тексты в табличках под своим паролем: словари, записи старейшин, учебники. Табличка хранит буквы, язык держится на тех, кто на нём говорит. Поэтому тексты сообществ мы берём только с их согласия, а на этой странице стоят только опубликованные государственные и научные тексты.</p>
+    <p class="note">Чтение таблички с камеры телефона пока в работе. Сейчас табличку читает PNG-файл, сохранённый этой страницей.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-main">
+    <p class="foot-title">Сделаем такое для вашего архива</p>
+    <p>Marketing MIX работает с 2012 года. Работаем бесплатно, платно или за долю в проекте, как договоримся: зависит от проекта и нашего интереса к нему.</p>
+  </div>
+  <ul class="foot-links">
+    <li><a href="tel:+16138677767">+1 613 867-7767</a></li>
+    <li><a href="https://t.me/msconsult" rel="noopener">Telegram</a></li>
+    <li><a href="https://wa.me/380677777230" rel="noopener">WhatsApp</a></li>
+    <li><a href="/">Глиф-сейф: файлы</a></li>
+  </ul>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn-solid" href="#tablet">Записать в табличку</a>
+  <a class="btn btn-line btn-tg" href="https://t.me/msconsult" rel="noopener" aria-label="Написать нам в Telegram">Telegram</a>
+</div>
+
+<script type="module" src="scripts.js"></script>
+</body>
+</html>
