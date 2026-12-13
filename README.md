@@ -34,6 +34,12 @@ Robustness, tested on an 8,000-byte file with 10 px cells (`npm test`):
 
 A wrong password is rejected by the GCM tag. Round-trip test: 20 files from 1 byte to 100 KB, byte-for-byte identical.
 
+## On-chain ledger (Gno.land)
+
+Clay tablets carried their own date. The [`gno/`](gno) folder adds that to Glyph Vault: a Gno realm that keeps the SHA-256 fingerprint of a tablet, the block it was sealed in and who sealed it first. Only the fingerprint goes on chain. The page shows each tablet's fingerprint with links to seal it and to check it. Details, functions and tests: [`gno/README.md`](gno/README.md).
+
+Realm: `gno.land/r/g1wf4lxcp0m69z2rqssqac09qkujypt02efwjem7/glyphvault`
+
 ## Limits
 
 - Reading from a phone camera (corner search, perspective correction) is not built yet; the reader expects a straight, uncropped image.
@@ -46,6 +52,7 @@ npm install
 npm test                 # round-trip and damage tests in Node
 node test/e2e.cjs <url>  # the page in Chromium, including JPEG
 npx wrangler dev         # local preview
+cd gno/glyphvault && GNOROOT=<gno v1.8.1 checkout> gno test -v .   # the Gno realm
 ```
 
 `site/codec.js` is one dependency-free module used by both the browser page and the Node tests.

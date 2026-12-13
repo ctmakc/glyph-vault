@@ -12,6 +12,20 @@ async function sha256(bytes) {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   return [...h].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
+/* ── Реестр на Gno.land: в цепочку уходит только SHA-256 картинки ── */
+const LEDGER = {
+  web: 'https://onyx.testnets.gno.land', net: 'onyx-1, тестовая',
+  path: '/r/g1wf4lxcp0m69z2rqssqac09qkujypt02efwjem7/glyphvault',
+};
+async function showLedger(pre, blob) {
+  const h = await sha256(new Uint8Array(await blob.arrayBuffer()));
+  $(`#${pre}Hash`).textContent = h;
+  $(`#${pre}SealLink`).href = `${LEDGER.web}${LEDGER.path}$help&func=SealHash&hash=${h}`;
+  $(`#${pre}CheckLink`).href = `${LEDGER.web}${LEDGER.path}:seal/${h}`;
+  $(`#${pre}Net`).textContent = LEDGER.net;
+  $(`#${pre}Ledger`).hidden = false;
+}
+
 function facts(el, rows) {
   el.innerHTML = '';
   for (const [k, v] of rows) {
@@ -101,7 +115,7 @@ $('#sealForm').addEventListener('submit', async (e) => {
     const tm = img.timings;
     facts($('#sealFacts'), [
       ['Исходный файл', `${name} · ${fmtBytes(bytes.length)}`],
-      ['SHA-256', await sha256(bytes)],
+      ['SHA-256 файла', await sha256(bytes)],
       ['Сжатие deflate', img.compressed ? 'сработало, данные повторялись' : 'не помогло, записано как есть'],
       ['Сетка', `${img.layout.n}×${img.layout.n} клеток, ${img.layout.blocks} блок(ов) Рида — Соломона`],
       ['Картинка', `${img.width}×${img.height} px · PNG ${fmtBytes(png.size)}`],
@@ -110,6 +124,7 @@ $('#sealForm').addEventListener('submit', async (e) => {
       ['Сборка PNG', ms(tPng)],
       ['Всего', ms(total)],
     ]);
+    await showLedger('seal', png);
     $('#sealResult').hidden = false;
     say(msg, 'Готово. Скачайте PNG и сохраните пароль отдельно.', 'okmsg');
   } catch (err) {
@@ -150,13 +165,14 @@ $('#openForm').addEventListener('submit', async (e) => {
     const tm = res.timings;
     facts($('#openFacts'), [
       ['Файл', `${res.name} · ${fmtBytes(res.bytes.length)}`],
-      ['SHA-256', await sha256(res.bytes)],
+      ['SHA-256 файла', await sha256(res.bytes)],
       ['Исправлено байт', String(res.fixed)],
       ['Сетка', `${res.layout.n}×${res.layout.n}`],
       ['Ключ из пароля', ms(tm.kdf)],
       ['Чтение клеток, коррекция, шифр', `${ms(tLoad + tm.read)} · ${ms(tm.rs)} · ${ms(tm.decrypt + tm.decompress)}`],
       ['Всего', ms(total)],
     ]);
+    await showLedger('open', openBlob);
     $('#openResult').hidden = false;
     say(msg, 'Пароль подошёл, файл восстановлен.', 'okmsg');
   } catch (err) {

@@ -37,6 +37,14 @@ async function fullShot(page, file) {
   await page.waitForSelector('#sealResult:not([hidden])', { timeout: 60000 });
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#sealDl')]);
   const pngPath = path.join(OUT, 'probe.glyph.png'); await dl.saveAs(pngPath);
+  // отпечаток для реестра Gno.land = SHA-256 скачанного PNG
+  const pngSha = sha(fs.readFileSync(pngPath));
+  const sealHash = (await page.textContent('#sealHash')).trim();
+  const sealHref = await page.getAttribute('#sealSealLink', 'href');
+  const ledgerOk = sealHash === pngSha && sealHref.endsWith(`func=SealHash&hash=${pngSha}`)
+    && (await page.getAttribute('#sealCheckLink', 'href')).endsWith(`:seal/${pngSha}`);
+  say(`Реестр: отпечаток под табличкой ${ledgerOk ? 'совпал с SHA-256 скачанного PNG' : 'НЕ совпал'} (${pngSha.slice(0, 16)}…)`);
+  await page.screenshot({ path: path.join(OUT, 'ledger-seal-1440.png'), clip: await page.locator('#sealResult').boundingBox() });
   await page.setInputFiles('#openFile', pngPath);
   await page.fill('#openPass', 'проверка-123');
   await page.click('#openBtn');
@@ -44,6 +52,8 @@ async function fullShot(page, file) {
   const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('#openDl')]);
   const backPath = path.join(OUT, 'probe.back.bin'); await dl2.saveAs(backPath);
   const same = sha(fs.readFileSync(backPath)) === sha(src);
+  const openHashOk = (await page.textContent('#openHash')).trim() === pngSha;
+  say(`Реестр, раскрытие: отпечаток ${openHashOk ? 'совпал' : 'НЕ совпал'}`);
   say(`Интерфейс: 50 000 Б → PNG ${fs.statSync(pngPath).size} Б → обратно, sha256 ${same ? 'совпал' : 'НЕ совпал'} (${sha(src).slice(0, 16)}…)`);
   await page.fill('#openPass', 'чужой');
   await page.click('#openBtn');
@@ -100,5 +110,5 @@ async function fullShot(page, file) {
   say(`Ошибки консоли: ${errors.length ? errors.join(' | ') : 'нет'}`);
   fs.writeFileSync(path.join(OUT, 'e2e.log'), log.join('\n') + '\n');
   await browser.close();
-  process.exit(same && !errors.length ? 0 : 1);
+  process.exit(same && ledgerOk && openHashOk && !errors.length ? 0 : 1);
 })().catch((e) => { console.error(e); process.exit(2); });
