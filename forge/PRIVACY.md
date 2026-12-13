@@ -6,8 +6,8 @@ Glyph Vault is a Forge app that runs inside your Atlassian site. This policy cov
 
 ## What the app processes
 
-- The secret text or file you choose to seal, and the password you type. Both are processed only in your browser, inside the app's frame. They are never sent to Atlassian, to the developer or to anyone else.
-- The sealed PNG picture. When you press "Attach", the browser uploads the picture to the current Confluence page or Jira issue through Atlassian's own REST API, as you. It is stored by Atlassian like any other attachment, under your site's permissions and retention rules.
+- The secret text or file you choose to seal, and the password you type. Both are processed only in your browser, inside the app’s frame. They are never sent to Atlassian, to the developer or to anyone else.
+- The sealed PNG picture. When you press "Attach", the browser uploads the picture to the current Confluence page or Jira issue through Atlassian’s own REST API, as you. It is stored by Atlassian like any other attachment, under your site’s permissions and retention rules.
 - When you open a glyph, the browser downloads the attachment through the same API and decrypts it in the frame. The decrypted content stays in that browser tab until you close it, press "Hide" or "Forget".
 
 ## What the app does not do

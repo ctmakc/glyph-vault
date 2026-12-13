@@ -57,6 +57,10 @@ cd gno/glyphvault && GNOROOT=<gno v1.8.1 checkout> gno test -v .   # the Gno rea
 
 `site/codec.js` is one dependency-free module used by both the browser page and the Node tests.
 
+## Inside Confluence and Jira
+
+`forge/` holds Glyph Vault for Confluence and Jira, an Atlassian Forge app (Custom UI, a Confluence macro and a Jira issue panel) that runs this same `site/codec.js` in the browser and stores only the picture as a page or issue attachment. See `forge/README.md`.
+
 ## Licence
 
 Apache License 2.0. See `LICENSE`.
