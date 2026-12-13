@@ -12,6 +12,7 @@ Only fingerprints go on chain. The file, the password and the image never leave 
 | Testnet (onyx-1) | https://onyx.testnets.gno.land/r/g1wf4lxcp0m69z2rqssqac09qkujypt02efwjem7/glyphvault |
 | Mainnet (gnoland-1) | https://gno.land/r/g1wf4lxcp0m69z2rqssqac09qkujypt02efwjem7/glyphvault |
 | Code | [`glyphvault/`](glyphvault) |
+| Demo video | https://glyph.mmix.biz/demo/glyph-vault-ledger.mp4 (100 s, captions, no voice) |
 
 ## Functions
 
@@ -63,6 +64,10 @@ GNOROOT=/tmp/gno gno lint .
 ```
 
 The tests cover hash validation, sealing and verifying, first-seal-wins, refused input leaving no trace, markdown escaping of notes, the per-address list and paging.
+
+## Demo video
+
+`gno/demo/record.cjs` records it end to end: it makes a tablet on glyph.mmix.biz, downloads the PNG, sends a real `SealHash` transaction, opens the gnoweb pages, flips one pixel, lets a second account try to seal the same tablet and runs `gno test`. Nothing on screen is mocked. The current recording runs the on-chain part on a local `gnodev` chain with the same realm code, because the testnet package was still waiting for the network's package approver at recording time.
 
 ## Why a fingerprint and not the tablet
 
