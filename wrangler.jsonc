@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glyph-mmix",
+  "compatibility_date": "2026-12-08",
+  "assets": { "directory": "site" },
+  "routes": [{ "pattern": "glyph.mmix.biz", "custom_domain": true }]
+}

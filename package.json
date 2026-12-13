@@ -1,0 +1,20 @@
+{
+  "name": "glyph-vault",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/roundtrip.mjs",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "wrangler": "^4.173.1"
+  },
+  "type": "module"
+}

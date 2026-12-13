@@ -1,0 +1,8 @@
+node_modules/
+test/out/
+test/shots/
+test/live/*.bin
+test/live/probe.glyph.png
+test/live/p*.png
+test/live/chk390.png
+.wrangler/

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шифрование файла в картинку PNG под паролем — Глиф-сейф MMIX</title>
+<meta name="description" content="Файл и пароль превращаются в PNG из цветных треугольников: AES-256-GCM, коррекция ошибок Рида — Соломона, всё в браузере. Обратно — байт в байт. Замеры ёмкости против QR.">
+<link rel="canonical" href="https://glyph.mmix.biz/">
+<meta property="og:title" content="Глиф-сейф: файл в картинку под паролем">
+<meta property="og:description" content="AES-256-GCM, Рид — Соломон и 16 состояний клетки. Работает в браузере, без сервера.">
+<meta property="og:image" content="https://glyph.mmix.biz/tablichka.png">
+<meta property="og:url" content="https://glyph.mmix.biz/">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@600;700;800&family=Arsenal:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Глиф-сейф","url":"https://glyph.mmix.biz/","applicationCategory":"SecurityApplication","operatingSystem":"Любой современный браузер","inLanguage":"ru","description":"Шифрует файл паролем (AES-256-GCM, PBKDF2) и записывает его в PNG из цветных треугольников с коррекцией ошибок Рида — Соломона. Работает в браузере без сервера.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Marketing MIX","url":"https://mmix.biz/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#seal">К инструменту</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Глиф-сейф, на главную">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 1h9L1 10z" fill="var(--ink)"/><path d="M21 1v9L12 1z" fill="var(--red)"/><path d="M21 21h-9l9-9z" fill="var(--blue)"/><path d="M1 21v-9l9 9z" fill="var(--green)"/></svg>
+    <span>Глиф-сейф</span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#seal">Запечатать</a>
+    <a href="#open">Раскрыть</a>
+    <a href="#bench">Замеры</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-text">
+    <p class="kicker mono">Лаборатория MMIX · табличка № 1</p>
+    <h1 id="h1"><span class="line"><span>Шифрование файла</span></span> <span class="line"><span>в картинку PNG</span></span> <span class="line"><span>под паролем</span></span></h1>
+    <p class="lead">Файл и пароль превращаются в табличку из цветных клиньев. Шифр AES-256-GCM, коррекция ошибок Рида — Соломона, по 4 бита в каждой клетке. Картинку можно хранить где угодно: без пароля это просто узор.</p>
+    <p class="lead small">Всё считает ваш браузер. Файл и пароль никуда не уходят, сервера у этой страницы нет.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#seal">Запечатать файл</a>
+      <a class="btn btn-line" href="#open" data-demo>Раскрыть эту табличку</a>
+    </div>
+  </div>
+  <figure class="tablet">
+    <div class="tablet-frame">
+      <img id="heroImg" src="tablichka.png" width="396" height="396" alt="Табличка из цветных треугольников: внутри зашифрован текст, пароль «клинопись»" fetchpriority="high">
+      <canvas id="heroPress" aria-hidden="true"></canvas>
+    </div>
+    <figcaption class="mono">Внутри зашифрован текст на 231 байт. Пароль: <b>клинопись</b>. Сетка 27×27.</figcaption>
+  </figure>
+</section>
+
+<section class="row tool" id="seal" aria-labelledby="sealH">
+  <div class="row-label mono"><span class="idx">01</span>Запечатать</div>
+  <div class="row-body">
+    <h2 id="sealH">Файл или текст → табличка</h2>
+    <form id="sealForm" class="panel" autocomplete="off">
+      <div class="seg" role="tablist" aria-label="Что запечатать">
+        <button type="button" role="tab" aria-selected="true" data-src="file">Файл</button>
+        <button type="button" role="tab" aria-selected="false" data-src="text">Текст</button>
+      </div>
+      <label class="drop" id="sealDrop" data-pane="file">
+        <input type="file" id="sealFile">
+        <span class="drop-main">Перетащите файл сюда или выберите</span>
+        <span class="drop-sub mono" id="sealFileInfo">до <span id="sealLimit">200 КБ</span> при клетке 6 px</span>
+      </label>
+      <textarea id="sealText" data-pane="text" rows="5" placeholder="Текст, который нужно спрятать" hidden></textarea>
+      <div class="fields">
+        <label class="field">Пароль
+          <input type="password" id="sealPass" required minlength="1" autocomplete="new-password">
+        </label>
+        <fieldset class="field cell">
+          <legend>Размер клетки</legend>
+          <label><input type="radio" name="cell" value="4"> 4 px — плотнее</label>
+          <label><input type="radio" name="cell" value="6" checked> 6 px</label>
+          <label><input type="radio" name="cell" value="10"> 10 px — для печати</label>
+        </fieldset>
+      </div>
+      <button class="btn btn-solid" type="submit" id="sealBtn">Запечатать</button>
+      <p class="msg" id="sealMsg" role="status"></p>
+    </form>
+    <div class="result" id="sealResult" hidden>
+      <div class="result-img"><img id="sealImg" alt="Ваша табличка"></div>
+      <dl class="facts mono" id="sealFacts"></dl>
+      <a class="btn btn-solid" id="sealDl" download>Скачать PNG</a>
+    </div>
+  </div>
+</section>
+
+<section class="row tool" id="open" aria-labelledby="openH">
+  <div class="row-label mono"><span class="idx">02</span>Раскрыть</div>
+  <div class="row-body">
+    <h2 id="openH">Табличка и пароль → исходный файл</h2>
+    <form id="openForm" class="panel" autocomplete="off">
+      <label class="drop" id="openDrop">
+        <input type="file" id="openFile" accept="image/png,image/*">
+        <span class="drop-main">Перетащите PNG-табличку сюда</span>
+        <span class="drop-sub mono" id="openFileInfo">PNG, сохранённый этой страницей</span>
+      </label>
+      <p class="demo-line">Нет своей таблички? <button type="button" class="link" id="useHero">Возьмите ту, что в начале страницы</button>, пароль подставится сам.</p>
+      <label class="field">Пароль
+        <input type="password" id="openPass" required autocomplete="current-password">
+      </label>
+      <button class="btn btn-solid" type="submit" id="openBtn">Раскрыть</button>
+      <p class="msg" id="openMsg" role="status"></p>
+    </form>
+    <div class="result" id="openResult" hidden>
+      <pre class="plain" id="openText" hidden></pre>
+      <dl class="facts mono" id="openFacts"></dl>
+      <a class="btn btn-solid" id="openDl" download>Скачать файл</a>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="how" aria-labelledby="howH">
+  <div class="row-label mono"><span class="idx">03</span>Устройство</div>
+  <div class="row-body">
+    <h2 id="howH">Четыре слоя таблички</h2>
+    <ol class="layers">
+      <li><span class="mono">Шифр</span><p>Ключ 256 бит выводится из пароля через PBKDF2-SHA256, 600 000 итераций, соль 16 байт. Данные шифрует AES-256-GCM: он прячет содержимое и заодно ловит любую подмену. Заголовок таблички тоже под защитой подписи шифра.</p></li>
+      <li><span class="mono">Коррекция</span><p>Поток режется на блоки до 255 байт, в каждый добавляется 32 байта Рида — Соломона: блок переживает 16 испорченных байт. Блоки перемешаны по всей картинке, поэтому клякса в одном месте задевает понемногу каждый блок.</p></li>
+      <li><span class="mono">Клетка</span><p>В клетке один треугольник: 4 краски и 4 угла, всего 16 состояний, ровно 4 бита. Вот они все:</p>
+        <div class="legend" id="legend" aria-label="16 состояний клетки"></div></li>
+      <li><span class="mono">Рамка</span><p>Пунктир сверху и слева задаёт число клеток, сплошная кромка снизу и справа задаёт границы. Первая строка внутри рамки — калибровочная: в ней все 16 состояний по кругу, по ним читатель узнаёт краски, даже если картинку пересжали.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="row" id="bench" aria-labelledby="benchH">
+  <div class="row-label mono"><span class="idx">04</span>Замеры</div>
+  <div class="row-body">
+    <h2 id="benchH">Сколько помещается и как быстро</h2>
+    <h3>Ёмкость против QR при той же сетке</h3>
+    <p>Сравниваем при одинаковой стороне в клетках: QR версии 40 — это 177 модулей, наша табличка с сеткой 177 — тот же квадрат. Для QR берём уровень коррекции L: он чинит около 7% данных, наш блок чинит 6%. Ёмкость QR посчитана библиотекой qrcode, наша — тем же кодом, что работает на этой странице. Файл берём случайный, он не сжимается.</p>
+    <div class="tbl-wrap"><table class="tbl mono" id="capTable">
+      <thead><tr><th>Сторона</th><th>Картинка при 6 px</th><th>QR<span class="dsk">, байт</span></th><th>Табличка<span class="dsk">, байт</span></th><th>Разница</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="note">Дальше 177 модулей QR не растёт: для 100 КБ понадобилось бы 35 отдельных кодов версии 40. Табличка растёт сколько угодно, предел ставит размер картинки: на этой странице до 4096 px по стороне.</p>
+
+    <h3>Скорость</h3>
+    <p>Самое долгое — вывод ключа из пароля: 600 000 итераций занимают десятые доли секунды, и это сделано нарочно, чтобы перебор паролей стоил дорого. Поэтому ключ показан отдельно от кодирования.</p>
+    <div class="tbl-wrap"><table class="tbl mono" id="speedTable">
+      <thead><tr><th>Файл</th><th>Ключ<span class="dsk"> из пароля</span></th><th>Запечатать</th><th>Раскрыть</th><th>Сетка</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="note" id="speedNote"></p>
+    <button class="btn btn-line" type="button" id="benchBtn">Замерить на этом устройстве</button>
+
+    <h3>Что табличка переживает</h3>
+    <p>Проверено автотестом на файле 8 000 байт с клеткой 10 px:</p>
+    <ul class="checks">
+      <li><b class="ok">выдержала</b> кляксу 6×6 клеток посреди картинки, исправлен 21 байт;</li>
+      <li><b class="ok">выдержала</b> 1% клеток, залитых случайным цветом, исправлено 188 байт;</li>
+      <li><b class="ok">выдержала</b> увеличение в 1,5 раза и уменьшение до 75% со сглаживанием;</li>
+      <li><b class="ok">выдержала</b> пересжатие в JPEG с качеством 80% при клетке 10 px и 92% при клетке 6 px (проверено в Chromium);</li>
+      <li><b class="bad">не выдержала</b> 2% случайно испорченных клеток: часть блоков получает больше 16 ошибок.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="row" id="limits" aria-labelledby="limH">
+  <div class="row-label mono"><span class="idx">05</span>Границы</div>
+  <div class="row-body">
+    <h2 id="limH">Что табличка умеет и чего нет</h2>
+    <div class="cols">
+      <div>
+        <h3>Умеет</h3>
+        <p>Хранить файл офлайн: на флешке, в облаке, в переписке, если отправить картинку файлом. Возвращать его байт в байт, контрольная сумма SHA-256 видна до и после. Отказывать при неверном пароле или подмене хотя бы одного байта.</p>
+      </div>
+      <div>
+        <h3>Пока не умеет</h3>
+        <p>Читать фото с камеры телефона: для этого нужны поиск углов и выпрямление перспективы, это следующий шаг. Ускорять процессор, экономить батарею и сжимать сверх обычного deflate она тоже не умеет: случайные и уже сжатые файлы занимают столько же. Пароль восстановить нельзя.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-main">
+    <p class="foot-title">Сделаем такое в ваш продукт</p>
+    <p>Marketing MIX работает с 2012 года. Работаем бесплатно, платно или за долю в проекте, как договоримся: зависит от проекта и нашего интереса к нему.</p>
+  </div>
+  <ul class="foot-links">
+    <li><a href="tel:+16138677767">+1 613 867-7767</a></li>
+    <li><a href="https://t.me/msconsult" rel="noopener">Telegram</a></li>
+    <li><a href="https://wa.me/380677777230" rel="noopener">WhatsApp</a></li>
+    <li><a href="https://mmix.biz/">mmix.biz</a></li>
+  </ul>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn-solid" href="#seal">Запечатать файл</a>
+  <a class="btn btn-line btn-tg" href="https://t.me/msconsult" rel="noopener" aria-label="Написать нам в Telegram">Telegram</a>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
