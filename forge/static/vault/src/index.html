@@ -75,16 +75,15 @@
     <ul id="list" class="list"><li class="muted">Loading attachments…</li></ul>
     <p class="or"><label class="link" for="pick">Or open a PNG from your computer</label>
       <input type="file" id="pick" accept="image/png,image/jpeg,image/webp" class="vh"></p>
-    <div id="open-form" hidden>
-      <p class="chosen">Selected: <b id="chosen"></b></p>
-      <div class="row2">
-        <div>
-          <label class="lbl" for="pw3">Password</label>
-          <input type="password" id="pw3" autocomplete="current-password">
-        </div>
-        <div class="actions"><button class="primary" id="open">Open glyph</button></div>
+    <div id="open-form" class="out" hidden>
+      <div class="frame"><canvas id="open-canvas" aria-label="Selected glyph, as stored by Atlassian"></canvas></div>
+      <div class="side">
+      <p class="chosen">Selected: <b id="chosen"></b><br><span class="hint">This picture is all Atlassian stores.</span></p>
+      <label class="lbl" for="pw3">Password</label>
+      <div class="pwrow">
+        <input type="password" id="pw3" autocomplete="current-password">
+        <button class="primary" id="open">Open glyph</button>
       </div>
-    </div>
     <p id="open-msg" class="msg" role="status"></p>
     <div id="open-out" hidden>
       <dl id="open-facts" class="facts"></dl>
@@ -94,6 +93,8 @@
         <div class="btns"><button id="copy">Copy</button><button id="hide">Hide</button></div>
       </div>
       <div id="open-file" hidden class="btns"><button class="primary" id="save">Save file</button><button id="hide2">Forget</button></div>
+    </div>
+      </div>
     </div>
   </section>
 

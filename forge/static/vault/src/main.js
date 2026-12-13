@@ -127,6 +127,8 @@ $('#attach').onclick = () => busy($('#attach'), 'Attaching…', async () => {
   try {
     const r = await host.upload(sealed.name, sealed.blob);
     say(msg, `Attached as ${r.name}. Share the password another way, for example out loud.`, 'ok');
+    // The attachments search can lag a few seconds behind the upload, so keep the new one in view.
+    justAttached = { id: r.id, name: r.name, size: sealed.blob.size, type: 'image/png' };
     listCache = null;
   } catch (e) {
     say(msg, `Could not attach: ${e.message}`, 'err');
@@ -134,11 +136,15 @@ $('#attach').onclick = () => busy($('#attach'), 'Attaching…', async () => {
 });
 
 /* ── Open ── */
-let listCache = null; let chosen = null; let opened = null;
+let listCache = null; let chosen = null; let opened = null; let justAttached = null;
 async function refreshList() {
   const ul = $('#list');
   try {
-    if (!listCache) listCache = await host.list();
+    if (!listCache) {
+      ul.innerHTML = '<li class="muted">Loading attachments…</li>';
+      listCache = await host.list();
+      if (justAttached && !listCache.some((a) => a.id === justAttached.id || a.name === justAttached.name)) listCache.unshift(justAttached);
+    }
   } catch (e) {
     ul.innerHTML = ''; const li = document.createElement('li'); li.className = 'muted';
     li.textContent = `Could not read attachments: ${e.message}`; ul.append(li); return;
@@ -163,7 +169,7 @@ async function refreshList() {
     right.append(sz, b); li.append(nm, right); ul.append(li);
   }
 }
-function choose(c, li) {
+async function choose(c, li) {
   chosen = c;
   document.querySelectorAll('#list li').forEach((x) => x.classList.toggle('sel', x === li));
   $('#chosen').textContent = c.label;
@@ -171,6 +177,16 @@ function choose(c, li) {
   $('#open-out').hidden = true;
   say($('#open-msg'), '');
   $('#pw3').focus();
+  const cv = $('#open-canvas');
+  try {
+    if (!c.blob) c.blob = c.kind === 'att' ? await host.download(c.att) : c.file;
+    if (chosen !== c) return;
+    const img = await blobToRgba(c.blob);
+    cv.width = img.width; cv.height = img.height;
+    cv.getContext('2d').putImageData(new ImageData(img.rgba, img.width, img.height), 0, 0);
+  } catch (e) {
+    if (chosen === c) say($('#open-msg'), `Could not load the picture: ${e.message}`, 'err');
+  }
 }
 $('#pick').addEventListener('change', () => {
   const f = $('#pick').files[0];
@@ -187,7 +203,7 @@ $('#open').onclick = () => busy($('#open'), 'Opening…', async () => {
   await nextFrame();
   try {
     const t0 = performance.now();
-    const blob = chosen.kind === 'att' ? await host.download(chosen.att) : chosen.file;
+    const blob = chosen.blob || (chosen.blob = chosen.kind === 'att' ? await host.download(chosen.att) : chosen.file);
     const img = await blobToRgba(blob);
     let res;
     try {

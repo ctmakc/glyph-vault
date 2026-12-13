@@ -50,7 +50,7 @@ button:hover { background: var(--ds-background-neutral-hovered, #091E4224); }
 button.primary { background: var(--brand); color: var(--onbrand); }
 button.primary:hover { background: var(--brandh); }
 button:disabled { opacity: .55; cursor: progress; }
-.btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 .msg { min-height: 20px; margin: 8px 0 0; color: var(--t2); }
 .msg.ok { color: var(--ok); } .msg.err { color: var(--err); }
 .out { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 16px; margin-top: 8px; align-items: start; }
@@ -59,15 +59,24 @@ button:disabled { opacity: .55; cursor: progress; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
 .facts dt { color: var(--t3); } .facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--bd); }
-.list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--bd); }
+.list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 8px; border-bottom: 1px solid var(--bd); }
 .list li.muted { color: var(--t3); }
 .list .nm { overflow-wrap: anywhere; } .list .sz { color: var(--t3); font-size: 12px; white-space: nowrap; }
 .list li.sel { background: var(--ds-background-selected, #E9F2FF); }
 .or { margin: 12px 0 0; }
 .link { color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.chosen { margin: 12px 0 0; color: var(--t2); }
+.chosen { margin: 0; color: var(--t2); }
+.pwrow { display: flex; gap: 8px; }
+.pwrow input { flex: 1; min-width: 0; }
+.side .facts { margin-top: 8px; }
 .foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--bd); color: var(--t3); font-size: 12px; line-height: 16px; }
 .foot a { color: var(--link); }
 @media (max-width: 560px) { .row2, .out { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Jira already titles the panel "Glyph Vault": drop our frame and title there. */
+.in-jira .vault { border: 0; padding: 0; }
+.in-jira h1 { display: none; }
+.in-jira .head { align-items: center; }
+.in-jira .mark { width: 20px; height: 20px; margin: 0; }
+.in-jira .sub { margin: 0; }

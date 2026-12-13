@@ -89,7 +89,7 @@ export async function connect() {
   try { await view.theme.enable(); } catch { /* theming is optional */ }
   const ctx = await view.getContext();
   const ext = ctx.extension || {};
-  if (ext.issue) return { host: jiraHost(ext.issue), where: `on ${ext.issue.key}` };
+  if (ext.issue) { document.documentElement.classList.add('in-jira'); return { host: jiraHost(ext.issue), where: 'on this issue' }; }
   if (ext.content && ext.content.id) return { host: confluenceHost(ext.content), where: 'on this page' };
   throw new Error('Open Glyph Vault on a saved Confluence page or a Jira issue.');
 }
