@@ -20,7 +20,8 @@ function facts(el, rows) {
   el.innerHTML = '';
   for (const [k, v] of rows) {
     const dt = document.createElement('dt'); dt.textContent = k;
-    const dd = document.createElement('dd'); dd.textContent = v;
+    const dd = document.createElement('dd');
+    if (v && typeof v === 'object') dd.append(Object.assign(document.createElement('samp'), { textContent: v.samp })); else dd.textContent = v;
     el.append(dt, dd);
   }
 }
@@ -72,8 +73,8 @@ function fillSpec(key) {
     const c = document.createElement('div'); c.className = 'rc';
     const g = document.createElement('span'); const ws = wsLabel(ch);
     g.className = `g ${ws ? 'ws' : fontClass(key)}`; g.textContent = ws || (ch === '.' ? '.' : ch);
-    const p = document.createElement('span'); p.className = 'cp'; p.textContent = cp(ch);
-    const by = document.createElement('span'); by.className = 'by';
+    const p = document.createElement('code'); p.className = 'cp'; p.textContent = cp(ch);
+    const by = document.createElement('code'); by.className = 'by';
     const bs = [...enc.encode(ch)];
     by.innerHTML = bs.map((b, i) => i === 0 ? `<b>${hex(b)}</b>` : hex(b)).join(' ');
     c.append(g, p, by); ruler.append(c);
@@ -133,7 +134,7 @@ $('#encForm').addEventListener('submit', async (e) => {
     const dl = $('#encDl'); dl.href = madeUrl; dl.download = s.file.replace(/\.txt$/, '.glyph.png');
     facts($('#encFacts'), [
       ['Текст', `${s.file} · ${bytes.length} байт UTF-8`],
-      ['SHA-256 текста', await sha256(bytes)],
+      ['SHA-256 текста', { samp: await sha256(bytes) }],
       ['Сетка', `${img.layout.n}×${img.layout.n} клеток, по 4 бита в клетке`],
       ['Картинка', `${img.width}×${img.height} px · PNG ${fmtBytes(png.size)}`],
       ['Время', `${Math.round(total)} мс, из них ключ из пароля ${Math.round(img.timings.kdf)} мс`],
@@ -215,8 +216,8 @@ $('#decForm').addEventListener('submit', async (e) => {
     const shaRead = await sha256(res.bytes);
     facts($('#decFacts'), [
       ['Файл в табличке', `${res.name} · ${res.bytes.length} байт`],
-      ['SHA-256 прочитанного', shaRead],
-      ['SHA-256 исходного', ref ? await sha256(ref) : 'нет исходного текста на странице'],
+      ['SHA-256 прочитанного', { samp: shaRead }],
+      ['SHA-256 исходного', ref ? { samp: await sha256(ref) } : 'нет исходного текста на странице'],
       ['Исправлено коррекцией', `${res.fixed} ${plural(res.fixed, 'байт', 'байта', 'байт')}`],
       ['Сетка', `${res.layout.n}×${res.layout.n}`],
     ]);
