@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyph Vault: paper backups your agent can plan, but never read</title>
+<meta name="description" content="Seal 2FA recovery codes, a seed phrase or instructions for heirs into a printable PNG of coloured triangles: AES-256-GCM, Reed–Solomon, all in your browser. A BYOK assistant plans the backup kit without ever seeing the secret or the password.">
+<link rel="canonical" href="https://glyph-agents.mmix.biz/">
+<meta property="og:title" content="Glyph Vault: paper backups your agent can plan, but never read">
+<meta property="og:description" content="An open agentic website: the assistant sizes, seals, verifies and damage-tests your paper backup, while the secret and the password stay in the page.">
+<meta property="og:image" content="https://glyph-agents.mmix.biz/tablichka.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@600;700;800&family=Arsenal:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="agent-manifest" href="agent-manifest.json">
+<script type="module" src="vault.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#seal">Skip to the tool</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Glyph Vault, home">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 1h9L1 10z" fill="var(--ink)"/><path d="M21 1v9L12 1z" fill="var(--red)"/><path d="M21 21h-9l9-9z" fill="var(--blue)"/><path d="M1 21v-9l9 9z" fill="var(--green)"/></svg>
+    <span>Glyph Vault</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#assistant">Assistant</a>
+    <a href="#seal">Seal</a>
+    <a href="#open">Open</a>
+    <a href="#limits">Limits</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-text">
+    <p class="kicker mono">Open agentic website · MMIX lab</p>
+    <h1 id="h1"><span class="line"><span>Paper backups</span></span> <span class="line"><span>your agent can plan,</span></span> <span class="line"><span>but never read</span></span></h1>
+    <p class="lead">Seal 2FA recovery codes, a seed phrase or a letter to your heirs into a printable image of coloured triangles. AES-256-GCM under your password, Reed–Solomon error correction, 4 bits in every cell.</p>
+    <p class="lead small">The page works on its own, with no server. The built-in assistant runs on your own AI key: it sizes the print, seals, verifies and damage-tests the glyph, but only ever sees byte counts, grid sizes and pass/fail. The secret and the password stay in this page.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#assistant">Plan a backup kit</a>
+      <a class="btn btn-line" href="#seal">Seal it myself</a>
+    </div>
+  </div>
+  <figure class="tablet">
+    <div class="tablet-frame">
+      <img id="heroImg" src="tablichka.png" width="396" height="396" alt="A sample glyph: a square grid of coloured triangles inside a dashed black frame" fetchpriority="high">
+    </div>
+    <figcaption class="mono">Sample glyph: 231 bytes of text, 27×27 grid. Password: <b>клинопись</b> (Russian for “cuneiform”).</figcaption>
+  </figure>
+</section>
+
+<section id="assistant" class="row" aria-labelledby="assistant-heading">
+  <div class="row-label mono"><span class="idx">01</span>Assistant</div>
+  <div class="row-body assistant">
+    <h2 id="assistant-heading">Ask Glyph Vault</h2>
+    <p>Tell it what goes into your kit and what printer and paper you have. It estimates the size, picks the cell size, seals what you typed into the page, proves the round trip and drafts plain-English instructions for whoever opens it later.</p>
+    <p class="assistant-note">Type secrets and the password only into the page’s own fields below, never into the chat. Your chat messages and the metadata the assistant reads (sizes, grid, hashes of the image, pass/fail) go to the LLM provider you choose in the settings. You confirm the sealing before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </div>
+</section>
+
+<section class="row tool" id="seal" aria-labelledby="sealH">
+  <div class="row-label mono"><span class="idx">02</span>Seal</div>
+  <div class="row-body">
+    <h2 id="sealH">Secret → printable glyph</h2>
+    <form id="sealForm" class="panel" autocomplete="off">
+      <div class="seg" role="tablist" aria-label="What to seal">
+        <button type="button" role="tab" id="srcText" aria-selected="true">Text</button>
+        <button type="button" role="tab" id="srcFile" aria-selected="false">File</button>
+      </div>
+      <textarea id="sealText" rows="6" placeholder="Recovery codes, seed phrase, instructions… This text stays in your browser." aria-label="Secret text to seal"></textarea>
+      <label class="drop" id="sealDrop" hidden>
+        <input type="file" id="sealFile">
+        <span class="drop-main">Pick a file to seal</span>
+      </label>
+      <p class="drop-sub mono" id="sealInfo">Up to 199 KB at 6 px cells</p>
+      <div class="fields">
+        <label class="field">Password
+          <input type="password" id="sealPass" required minlength="1" autocomplete="new-password">
+        </label>
+        <label class="field">Cell size
+          <select id="cellSize">
+            <option value="4">4 px: densest, screen only</option>
+            <option value="6" selected>6 px: balanced</option>
+            <option value="10">10 px: best for printing</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn btn-solid" type="submit" id="sealBtn">Seal to glyph</button>
+      <p class="msg" id="sealMsg" role="status"></p>
+    </form>
+    <div class="result" id="sealResult" hidden>
+      <div class="result-img"><img id="sealImg" alt="Your sealed glyph"></div>
+      <dl class="facts mono" id="sealFacts"></dl>
+      <div class="result-actions">
+        <a class="btn btn-solid" id="sealDl" download>Download PNG</a>
+        <button class="btn btn-line" type="button" id="verifyBtn">Verify again</button>
+      </div>
+      <p class="msg" id="verifyMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="row tool" id="open" aria-labelledby="openH">
+  <div class="row-label mono"><span class="idx">03</span>Open</div>
+  <div class="row-body">
+    <h2 id="openH">Glyph + password → your file</h2>
+    <form id="openForm" class="panel" autocomplete="off">
+      <label class="drop" id="openDrop">
+        <input type="file" id="openFile" accept="image/png,image/jpeg,image/*">
+        <span class="drop-main">Pick a glyph image (PNG, or a JPEG scan)</span>
+        <span class="drop-sub mono" id="openFileInfo">The assistant never sees this box</span>
+      </label>
+      <p class="demo-line">No glyph yet? <button type="button" class="link" id="useSample">Use the sample above</button>; its password fills in.</p>
+      <label class="field">Password
+        <input type="password" id="openPass" required autocomplete="current-password">
+      </label>
+      <button class="btn btn-solid" type="submit" id="openBtn">Open the glyph</button>
+      <p class="msg" id="openMsg" role="status"></p>
+    </form>
+    <div class="result" id="openResult" hidden>
+      <pre class="plain" id="openText" hidden></pre>
+      <dl class="facts mono" id="openFacts"></dl>
+      <a class="btn btn-solid" id="openDl" download>Download file</a>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="limits" aria-labelledby="limH">
+  <div class="row-label mono"><span class="idx">04</span>Limits</div>
+  <div class="row-body">
+    <h2 id="limH">What it survives, what it can’t do</h2>
+    <ul class="checks">
+      <li id="survives"><b class="ok">Survives</b> (tested on 8,000 random bytes at 10 px cells) a 6×6-cell blot, 1% of cells repainted at random, scaling to ×1.5 and ×0.75, and JPEG re-compression at quality 80 with 10 px cells.</li>
+      <li id="fails"><b class="bad">Fails</b> at 2% random bad cells on large glyphs: some Reed–Solomon blocks get more than 16 errors. A short secret is one block, so it tolerates less: ask the assistant to damage-test your own glyph.</li>
+    </ul>
+    <div class="cols">
+      <div>
+        <h3>Private by design</h3>
+        <p>The assistant has no tool that returns your text, your file or your password. It reads byte counts, grid size, a SHA-256 of the glyph image and whether checks passed. Sealing, verifying and damage tests run in this page with the password from the page’s field.</p>
+      </div>
+      <div>
+        <h3>Not supported</h3>
+        <p>Reading a glyph with a phone camera (perspective correction is the next step). Cloud storage or sending glyphs anywhere. Seeing or recovering what is inside. Recovering a lost password: nobody can.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-main">
+    <p class="foot-title">Open source, Apache-2.0</p>
+    <p>Glyph Vault is built by Marketing MIX. The codec is the same one that runs on the original Russian site; this English edition adds the agent layer.</p>
+  </div>
+  <ul class="foot-links">
+    <li><a id="repoLink" href="https://github.com/ctmakc/glyph-vault" rel="noopener">Source code on GitHub</a></li>
+    <li><a id="liveLink" href="https://glyph.mmix.biz/" rel="noopener">Original site (Russian)</a></li>
+    <li><a href="agent-manifest.json">Agent manifest</a></li>
+    <li><a href="https://mmix.biz/">mmix.biz</a></li>
+  </ul>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn-solid" href="#seal">Get started</a>
+  <a class="btn btn-line btn-tg" href="#assistant">Ask the agent</a>
+</div>
+</body>
+</html>

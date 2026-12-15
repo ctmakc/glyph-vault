@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "glyph_vault"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

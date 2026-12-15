@@ -1,0 +1,85 @@
+{
+  "brand": "Glyph Vault Assistant",
+  "networks": [
+    {
+      "name": "glyph_vault",
+      "front_man": "glyph_vault_guide",
+      "hocon": "./glyph_vault.network.json",
+      "description": "Plan an offline paper backup: I size it for your printer, seal what you typed into the page, and verify it, without ever seeing your secret or password.",
+      "tags": [
+        "agentified-website",
+        "privacy",
+        "backup",
+        "encryption",
+        "paper-backup"
+      ],
+      "sample_queries": [
+        "I want to print 10 two-factor recovery codes and a 24-word seed phrase on A4 at 600 dpi. How big will the glyph be, and which cell size should I use?",
+        "Use 10 px cells for printing.",
+        "I typed my recovery codes and a password into the page. Seal them, then check that the glyph reads back and survives a 6×6 blot.",
+        "Write instructions for my daughter on how to open this backup after I'm gone.",
+        "Can you read the glyph from a photo on my phone, or recover the password if I forget it?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "glyph_vault",
+    "front_man": "glyph_vault_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#181A21"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "glyph_vault",
+        "front_man": "glyph_vault_guide",
+        "aliases": [
+          "glyph_vault",
+          "glyph_vault_guide"
+        ],
+        "url": "glyph_vault"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_vault_state",
+      "estimate_capacity",
+      "set_cell_size",
+      "seal_glyph",
+      "verify_glyph",
+      "damage_test"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "glyph_vault",
+      "front_man": "glyph_vault_guide",
+      "aliases": [
+        "glyph_vault",
+        "glyph_vault_guide"
+      ],
+      "url": "glyph_vault"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
