@@ -1,0 +1,10 @@
+[
+  {"id": "s1-problem", "text": "Recovery codes, a seed phrase, a note for your family. The safest copy is on paper, offline. But planning a good paper backup is fiddly, and a secret should never be pasted into an AI chat."},
+  {"id": "s2-page", "text": "Glyph Vault seals text or a file with a password into a printable picture of coloured triangles: AES-256 encryption and Reed–Solomon error correction, all in the browser. Now the page is an open agentic website."},
+  {"id": "s3-ask", "text": "I ask the assistant to plan a kit: ten 2FA recovery codes and a 24-word seed phrase, half an A4 page, on a 300 dpi laser printer. A real model calls the page's own actions, estimate capacity and set cell size, and answers with the codec's numbers."},
+  {"id": "s4-seal", "text": "The secret goes into the page, not the chat. These sample codes are fake. The agent only learns the byte count and whether a password is set. When it calls seal glyph, the page asks me first, showing just the size, cell size and output size. I confirm."},
+  {"id": "s5-verify", "text": "Next, the agent verifies the round trip and damage-tests the real glyph: a blot and a JPEG re-save on a copy. It gets back only pass or fail and the bytes repaired."},
+  {"id": "s6-heirs", "text": "A second agent, the recovery instructions writer, drafts plain-English steps for whoever opens the envelope. It gets only metadata, such as sizes and the glyph's hash, never the password."},
+  {"id": "s7-web", "text": "The agent network is published as JSON, with a browser runtime and bring-your-own-key models. Other agentic websites, like a password manager or an estate-planning site, can call our capacity estimate after the visitor allows it."},
+  {"id": "s8-close", "text": "Glyph Vault. Paper backups your agent can plan, but never read. glyph agents dot m mix dot biz."}
+]
